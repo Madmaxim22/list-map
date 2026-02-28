@@ -10,6 +10,7 @@ export interface ListingItem {
     state: 'active'; // принимает только активные листинги
     MainImage: {
       url_570xN: string;
+      url_170x135: string;
     };
 }
 
@@ -24,7 +25,21 @@ function Listing({ items }: { items: ListingItem[] }) {
         <div className="product-grid">
             {items.map((item: ListingItem) => (
                 <div className="product-card" key={item.listing_id}>
-                    <img src={item.MainImage.url_570xN} alt={item.title} className="product-image" />
+                    <picture>
+                        <source
+                            media="(max-width: 768px)"
+                            srcSet={item.MainImage.url_170x135}
+                        />
+                        <source
+                            media="(min-width: 769px)"
+                            srcSet={item.MainImage.url_570xN}
+                        />
+                        <img
+                            src={item.MainImage.url_570xN}
+                            alt={item.title}
+                            className="product-image"
+                        />
+                    </picture>
                     <div className="product-info">
                         <h3 className="product-title">{formatTitle(item.title)}</h3>    
                         <div className="price-container">
