@@ -1,73 +1,53 @@
-# React + TypeScript + Vite
+# List Map
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Demo-blue?style=for-the-badge&logo=github)](https://madmaxim22.github.io/list-map/)
 
-Currently, two official plugins are available:
+Веб-приложение для отображения каталога товаров в виде сетки карточек. Данные загружаются из JSON (формат, аналогичный Etsy API). Отображаются только активные листинги с картинкой, названием, ценой и остатком на складе.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Технологии
 
-## React Compiler
+- **React 19** + **TypeScript**
+- **Vite 7** — сборка и dev-сервер
+- ESLint
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Возможности
 
-## Expanding the ESLint configuration
+- Сетка карточек товаров с изображением, названием, ценой и остатком
+- Форматирование цен с символами валют (USD, EUR, GBP)
+- Обрезка длинных заголовков до 50 символов
+- Цветовая индикация остатка: мало (≤10), средне (≤20), много (>20)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Структура проекта
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── App.tsx           # Точка входа, фильтрация активных листингов
+├── App.css           # Стили контейнера и карточек
+├── Listing.tsx       # Компонент сетки товаров
+├── data/
+│   └── etsy.json     # Данные листингов
+├── utils/
+│   ├── formatPrice.ts   # Форматирование цены по коду валюты
+│   └── formatTitle.ts   # Обрезка заголовка до 50 символов
+└── main.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Запуск
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+# Установка зависимостей
+npm install
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Режим разработки
+npm run dev
+
+# Сборка
+npm run build
+
+# Превью собранного приложения
+npm run preview
 ```
+
+## Демо
+
+Приложение доступно на GitHub Pages: [https://madmaxim22.github.io/list-map/](https://madmaxim22.github.io/list-map/)
